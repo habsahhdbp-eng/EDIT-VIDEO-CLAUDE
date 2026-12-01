@@ -4,7 +4,7 @@ import {Finale} from './components/Finale';
 import {FlashTransition, HookTitle} from './components/Graphics';
 import {SafeZoneOverlay} from './components/SafeZoneOverlay';
 import {SegmentView} from './components/SegmentView';
-import {SEGMENTS, sec, segmentFrames, sourceToSegmentFrame, timeline} from './edit';
+import {FINALE, pairStart, SEGMENTS, sec, segmentFrames, sourceToSegmentFrame, timeline} from './edit';
 
 type Sfx = {at: number; file: string; volume: number};
 
@@ -44,7 +44,14 @@ const buildSfx = (): Sfx[] => {
   cues.push({at: finaleStart - sec(1.0), file: 'riser.wav', volume: 0.4});
   cues.push({at: finaleStart, file: 'impact.wav', volume: 0.5});
   cues.push({at: finaleStart + 2, file: 'sparkle.wav', volume: 0.45});
-  const ctaAt = total - sec(4.5);
+  // Before/after scenes: soft click on each new participant, whoosh on the slider, pop on SELEPAS
+  FINALE.pairs.forEach((_, i) => {
+    const ps = finaleStart + pairStart(i);
+    cues.push({at: ps, file: i === 0 ? 'whoosh.wav' : 'click.wav', volume: i === 0 ? 0.35 : 0.22});
+    cues.push({at: ps + sec(FINALE.beforeHold) - 2, file: 'whoosh.wav', volume: 0.22});
+    cues.push({at: ps + sec(FINALE.beforeHold) + sec(FINALE.wipe) - 2, file: 'pop-high.wav', volume: 0.22});
+  });
+  const ctaAt = total - sec(FINALE.ctaSeconds);
   cues.push({at: ctaAt, file: 'whoosh-down.wav', volume: 0.4});
   cues.push({at: ctaAt + 10, file: 'pop.wav', volume: 0.45});
   cues.push({at: ctaAt + 12, file: 'ding.wav', volume: 0.3});

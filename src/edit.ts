@@ -145,13 +145,47 @@ export const SEGMENTS: Segment[] = [
   },
 ];
 
-/** Finale montage (already a morph montage with its own music). */
+/**
+ * FINALE — Sebelum & Selepas.
+ * The source montage alternates BEFORE / AFTER shots every 2s (12 participants),
+ * with morph dissolves around each 2s boundary. We take the clean middle of each
+ * shot (~1.2s) and rebuild it as short before -> slider-wipe -> after scenes.
+ */
+export type Pair = {before: number; after: number; line: string; zoomBefore?: number};
+
+const AFTER_LINES = [
+  'Berseri & penuh yakin',
+  'Natural glam yang menawan',
+  'Kulit nampak lebih sekata',
+  'Senyuman makin menyerlah',
+  'Lembut & elegan',
+  'Segar sepanjang hari',
+  'Mata lebih menyerlah',
+  'Ringkas tapi memukau',
+  'Kemas & profesional',
+  'Glow semula jadi',
+  'Anggun ke pejabat',
+  'Cantik dengan gaya sendiri',
+];
+
 export const FINALE = {
   video: 'clips/finale.mp4',
   audio: 'audio/finale.wav',
-  from: 0,
-  to: 24,
+  openerSeconds: 1.4,
+  beforeHold: 0.9, // before shown alone
+  wipe: 0.3, // slider reveal
+  afterHold: 1.3, // after shown alone
+  afterRate: 0.75, // gentle slow-mo on the after shot (1.2s clean source -> 1.6s)
   ctaSeconds: 4.5,
+  beforeLine: 'Wajah asal',
+  pairs: AFTER_LINES.map(
+    (line, i): Pair => ({
+      before: i === 0 ? 0.3 : 4 * i + 0.45,
+      after: 4 * i + 2.45,
+      line,
+      zoomBefore: i === 0 ? 1.28 : 1, // first shot is pillar-boxed in the source
+    }),
+  ),
 };
 
 export const sec = (s: number) => Math.round(s * FPS);
@@ -172,7 +206,10 @@ export const sourceToSegmentFrame = (seg: Segment, t: number): number | null => 
   return null;
 };
 
-export const finaleFrames = () => sec(FINALE.to) - sec(FINALE.from);
+export const pairFrames = () => sec(FINALE.beforeHold) + sec(FINALE.wipe) + sec(FINALE.afterHold);
+/** Frame (relative to finale start) where pair i begins. */
+export const pairStart = (i: number) => sec(FINALE.openerSeconds) + i * pairFrames();
+export const finaleFrames = () => pairStart(FINALE.pairs.length) + sec(FINALE.ctaSeconds);
 
 /** Segment start frames on the master timeline (segments overlap by TRANSITION_FRAMES). */
 export const timeline = () => {
