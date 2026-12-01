@@ -65,8 +65,8 @@ export const Captions: React.FC<{segment: Segment}> = ({segment}) => {
           <div
             style={{
               fontFamily: EMOJI,
-              fontSize: 96,
-              marginBottom: 6,
+              fontSize: 68,
+              marginBottom: 4,
               transform: `scale(${spring({frame: local - 3, fps, config: {damping: 8, stiffness: 260}})}) rotate(${Math.sin(frame / 5) * 8}deg)`,
             }}
           >
@@ -78,7 +78,7 @@ export const Captions: React.FC<{segment: Segment}> = ({segment}) => {
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'center',
-            gap: '0 22px',
+            gap: '0 20px',
             textAlign: 'center',
             maxWidth: SAFE_BOX.width,
           }}
@@ -87,7 +87,7 @@ export const Captions: React.FC<{segment: Segment}> = ({segment}) => {
             const active = frame >= wd.start && frame < wd.end;
             const spoken = frame >= wd.start;
             const pop = spring({frame: frame - wd.start, fps, config: {damping: 10, stiffness: 300, mass: 0.5}});
-            const s = active ? interpolate(pop, [0, 1], [1.0, 1.12]) : 1;
+            const s = active ? interpolate(pop, [0, 1], [1.0, 1.08]) : 1;
             const color = wd.hl ? COLORS.gold : active ? COLORS.white : spoken ? COLORS.white : 'rgba(255,255,255,0.88)';
             return (
               <span
@@ -95,18 +95,18 @@ export const Captions: React.FC<{segment: Segment}> = ({segment}) => {
                 style={{
                   fontFamily: BODY,
                   fontWeight: 800,
-                  fontSize: wd.hl ? 92 : 80,
+                  fontSize: wd.hl ? 64 : 56,
                   lineHeight: 1.15,
                   color,
                   textTransform: 'uppercase',
                   letterSpacing: 0.5,
                   display: 'inline-block',
                   transform: `scale(${s})`,
-                  WebkitTextStroke: `10px ${COLORS.ink}`,
+                  WebkitTextStroke: `8px ${COLORS.ink}`,
                   paintOrder: 'stroke fill',
                   textShadow: '0 8px 18px rgba(0,0,0,0.45)',
                   padding: '0 4px',
-                  borderRadius: 16,
+                  borderRadius: 12,
                   background: active && !wd.hl ? COLORS.pink : 'transparent',
                   boxShadow: active && !wd.hl ? '0 6px 0 rgba(0,0,0,0.25)' : undefined,
                 }}
