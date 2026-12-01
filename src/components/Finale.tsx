@@ -91,19 +91,17 @@ const CTA: React.FC<{durationInFrames: number}> = ({durationInFrames}) => {
   const card = spring({frame, fps, config: {damping: 11, stiffness: 170}});
   const btn = spring({frame: frame - 10, fps, config: {damping: 8, stiffness: 220}});
   const pulse = 1 + Math.max(0, Math.sin((frame - 14) / 4)) * 0.05;
-  const dim = interpolate(frame, [0, 10], [0, 0.35], {extrapolateRight: 'clamp'});
   const fadeAll = interpolate(frame, [durationInFrames - 6, durationInFrames], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
   return (
     <AbsoluteFill style={{opacity: fadeAll}}>
-      <AbsoluteFill style={{background: `rgba(27,18,32,${dim})`}} />
       <div
         style={{
           position: 'absolute',
           left: SAFE_CENTER_X,
-          bottom: SAFE.bottom + 60,
+          bottom: SAFE.bottom + 10,
           width: SAFE_BOX.width - 20,
           transform: `translateX(-50%) translateY(${interpolate(card, [0, 1], [200, 0])}px) scale(${interpolate(card, [0, 1], [0.8, 1])})`,
           opacity: card,
@@ -111,12 +109,12 @@ const CTA: React.FC<{durationInFrames: number}> = ({durationInFrames}) => {
           borderRadius: 36,
           border: `6px solid ${COLORS.ink}`,
           boxShadow: `12px 12px 0 ${COLORS.pink}`,
-          padding: '34px 30px 38px',
+          padding: '28px 26px 30px',
           textAlign: 'center',
         }}
       >
-        <div style={{fontFamily: DISPLAY, fontWeight: 900, fontSize: 56, color: COLORS.ink, lineHeight: 1.1}}>
-          Office korang nak kelas macam ni?
+        <div style={{fontFamily: DISPLAY, fontWeight: 900, fontSize: 50, color: COLORS.ink, lineHeight: 1.1}}>
+          Tahniah semua peserta! <span style={{fontFamily: EMOJI}}>🎉</span>
         </div>
         <div
           style={{
@@ -124,19 +122,20 @@ const CTA: React.FC<{durationInFrames: number}> = ({durationInFrames}) => {
             marginTop: 24,
             fontFamily: DISPLAY,
             fontWeight: 900,
-            fontSize: 54,
+            fontSize: 56,
+            lineHeight: 1.1,
             color: COLORS.white,
             background: `linear-gradient(90deg, ${COLORS.pinkDeep}, ${COLORS.pink})`,
-            padding: '16px 38px',
+            padding: '18px 36px 20px',
             borderRadius: 999,
             transform: `scale(${btn * pulse})`,
             boxShadow: '0 8px 0 rgba(0,0,0,0.25)',
           }}
         >
-          Comment "NAK" <span style={{fontFamily: EMOJI}}>💬</span>
+          Semoga terus konsisten <span style={{fontFamily: EMOJI}}>✨</span>
         </div>
-        <div style={{marginTop: 20, fontFamily: BODY, fontWeight: 700, fontSize: 36, color: COLORS.pinkDeep}}>
-          Follow untuk lagi tips makeup <span style={{fontFamily: EMOJI}}>💄</span>
+        <div style={{marginTop: 22, fontFamily: BODY, fontWeight: 700, fontSize: 38, color: COLORS.pinkDeep}}>
+          Glow up bermula hari ini <span style={{fontFamily: EMOJI}}>💖</span>
         </div>
       </div>
     </AbsoluteFill>
@@ -145,12 +144,30 @@ const CTA: React.FC<{durationInFrames: number}> = ({durationInFrames}) => {
 
 export const Finale: React.FC = () => {
   const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
   const total = finaleFrames();
   const cta = sec(FINALE.ctaSeconds);
+  // During the CTA the video shrinks into a polaroid at the top of the safe zone,
+  // so the card below never covers a face.
+  const p = spring({frame: frame - (total - cta), fps, config: {damping: 15, stiffness: 120}});
+  const polScale = interpolate(p, [0, 1], [1, 0.5]);
+  const polX = interpolate(p, [0, 1], [0, SAFE_CENTER_X - 540]);
+  const polY = interpolate(p, [0, 1], [0, SAFE.top + 30 + 480 - 960]);
+  const polRot = interpolate(p, [0, 1], [0, -2.5]);
   const enterBlur = interpolate(frame, [0, 8], [16, 0], {extrapolateRight: 'clamp'});
   const scale = interpolate(frame, [0, 10], [1.2, 1.0], {extrapolateRight: 'clamp'});
   return (
-    <AbsoluteFill style={{backgroundColor: 'black'}}>
+    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 35%, ${COLORS.cream} 0%, #FFD1E6 45%, ${COLORS.pink} 100%)`}}>
+      <AbsoluteFill
+        style={{
+          transform: `translate(${polX}px, ${polY}px) rotate(${polRot}deg) scale(${polScale})`,
+          borderRadius: 60 * p,
+          border: p > 0.01 ? `${18 * p}px solid white` : undefined,
+          boxShadow: p > 0.01 ? `0 40px 80px rgba(27,18,32,${0.45 * p})` : undefined,
+          overflow: 'hidden',
+          backgroundColor: 'black',
+        }}
+      >
       <AbsoluteFill style={{transform: `scale(${scale})`, filter: enterBlur > 0.1 ? `blur(${enterBlur}px)` : undefined}}>
         <OffthreadVideo
           src={staticFile(FINALE.video)}
@@ -159,6 +176,7 @@ export const Finale: React.FC = () => {
           muted
           style={{width: '100%', height: '100%', objectFit: 'cover'}}
         />
+      </AbsoluteFill>
       </AbsoluteFill>
       <Audio
         src={staticFile(FINALE.audio)}

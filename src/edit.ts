@@ -79,7 +79,7 @@ export const SEGMENTS: Segment[] = [
       {from: 9.95, to: 11.9},
     ],
     musicBed: true,
-    badge: {kicker: 'STEP 1', title: 'Teknik Brush 🖌️'},
+    badge: {kicker: 'DEMO', title: 'Teknik Brush 🖌️'},
     tip: {text: 'Sapu perlahan — jangan tarik!', at: 4.7, dur: 2.6},
     captions: [
       {words: [w('Jangan', 0.05, 0.82), w('tarik', 0.82, 1.6, true)], emoji: '🙅‍♀️'},
@@ -99,7 +99,7 @@ export const SEGMENTS: Segment[] = [
       {from: 27.0, to: 30.6},
     ],
     musicBed: true,
-    badge: {kicker: 'STEP 2', title: 'Powder ✨'},
+    badge: {kicker: 'TIPS', title: 'Set dengan Powder ✨'},
     tip: {text: 'Powder nipis je, jangan tebal', at: 27.1, dur: 3.3, low: true},
     captions: [
       {words: [w('Lepas', 9.46, 9.9), w('tu,', 9.9, 10.2)]},
@@ -119,7 +119,7 @@ export const SEGMENTS: Segment[] = [
       {from: 8.95, to: 11.35},
     ],
     musicBed: true,
-    badge: {kicker: 'STEP 3', title: 'Final Touch 👌'},
+    badge: {kicker: 'TENGOK NI', title: 'Senang je! 👌'},
     captions: [
       {words: [w('Buat', 3.35, 3.85), w('segi', 3.85, 4.07), w('ni', 4.07, 4.15), w('ke', 4.15, 4.27), w('gini', 4.27, 4.53, true), w('je', 4.53, 4.65)]},
       {words: [w('Nampak', 4.65, 5.0), w('tak?', 5.0, 5.4)]},
