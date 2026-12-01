@@ -65,8 +65,8 @@ export const Captions: React.FC<{segment: Segment}> = ({segment}) => {
           <div
             style={{
               fontFamily: EMOJI,
-              fontSize: 68,
-              marginBottom: 4,
+              fontSize: 54,
+              marginBottom: 2,
               transform: `scale(${spring({frame: local - 3, fps, config: {damping: 8, stiffness: 260}})}) rotate(${Math.sin(frame / 5) * 8}deg)`,
             }}
           >
@@ -78,7 +78,7 @@ export const Captions: React.FC<{segment: Segment}> = ({segment}) => {
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'center',
-            gap: '0 20px',
+            gap: '0 16px',
             textAlign: 'center',
             maxWidth: SAFE_BOX.width,
           }}
@@ -95,18 +95,18 @@ export const Captions: React.FC<{segment: Segment}> = ({segment}) => {
                 style={{
                   fontFamily: BODY,
                   fontWeight: 800,
-                  fontSize: wd.hl ? 64 : 56,
+                  fontSize: wd.hl ? 50 : 44,
                   lineHeight: 1.15,
                   color,
                   textTransform: 'uppercase',
                   letterSpacing: 0.5,
                   display: 'inline-block',
                   transform: `scale(${s})`,
-                  WebkitTextStroke: `8px ${COLORS.ink}`,
+                  WebkitTextStroke: `7px ${COLORS.ink}`,
                   paintOrder: 'stroke fill',
                   textShadow: '0 8px 18px rgba(0,0,0,0.45)',
                   padding: '0 4px',
-                  borderRadius: 12,
+                  borderRadius: 10,
                   background: active && !wd.hl ? COLORS.pink : 'transparent',
                   boxShadow: active && !wd.hl ? '0 6px 0 rgba(0,0,0,0.25)' : undefined,
                 }}

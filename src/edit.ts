@@ -45,7 +45,8 @@ export const SEGMENTS: Segment[] = [
     cuts: [{from: 0.8, to: 10.7}],
     musicBed: true,
     captions: [
-      {words: [w('Saya', 0.86, 1.34), w('terpaksa', 1.34, 2.36), w('masukkan', 2.36, 3.1), w('KPI', 3.1, 3.52, true), w('tu', 3.52, 3.76)]},
+      {words: [w('Saya', 0.86, 1.34), w('terpaksa', 1.34, 2.36)]},
+      {words: [w('masukkan', 2.36, 3.1), w('KPI', 3.1, 3.52, true), w('tu', 3.52, 3.76)]},
       {words: [w('sekali', 3.76, 4.08), w('sebab', 4.08, 4.48), w('saya', 4.48, 4.68), w('tanggung', 4.68, 5.24)]},
       {words: [w('Kita', 5.24, 6.06), w('ni', 6.06, 6.32), w('macam', 6.32, 6.54), w('orang', 6.54, 7.02)]},
       {words: [w('PUCAT', 7.02, 7.3, true), w('LESI', 7.3, 8.6, true)], emoji: '😳'},
@@ -121,7 +122,8 @@ export const SEGMENTS: Segment[] = [
     musicBed: true,
     badge: {kicker: 'TENGOK NI', title: 'Senang je! 👌'},
     captions: [
-      {words: [w('Buat', 3.35, 3.85), w('segi', 3.85, 4.07), w('ni', 4.07, 4.15), w('ke', 4.15, 4.27), w('gini', 4.27, 4.53, true), w('je', 4.53, 4.65)]},
+      {words: [w('Buat', 3.35, 3.85), w('segi', 3.85, 4.07), w('ni', 4.07, 4.15)]},
+      {words: [w('ke', 4.15, 4.27), w('gini', 4.27, 4.53, true), w('je', 4.53, 4.65)]},
       {words: [w('Nampak', 4.65, 5.0), w('tak?', 5.0, 5.4)]},
       {words: [w('Kejap', 9.18, 9.68), w('je', 9.68, 9.72), w('kan?', 9.72, 9.92)]},
       {words: [w('Nampak', 9.92, 10.42), w('SENANG!', 10.42, 11.35, true)], emoji: '🥰'},
