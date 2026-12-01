@@ -1,0 +1,6 @@
+node_modules/
+out/
+.DS_Store
+# Large media (download from Google Drive, see README)
+public/clips/
+public/audio/
