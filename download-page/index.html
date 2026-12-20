@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Kopi Ratu FB Ads</title>
+<meta name="claude:search" content="A download page for a finished vertical Facebook ad video for a coffee product. The viewer can watch the 9:16 video and press a large button to save the MP4 to their phone or computer. Dark coffee-brown page with a gold save button, like a simple video delivery or file hand-off page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6efe6,#1d130d);--ink:light-dark(#2a1a10,#f6ebdd);--card:light-dark(#fff,#2b1d14);--gold:#ffc61a;--muted:light-dark(#6b5546,#c7b3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:16px}
+h1{font-size:30px;line-height:1.1;font-weight:800;margin:4px 0 0}
+p{margin:0;color:var(--muted)}
+video{width:100%;aspect-ratio:9/16;max-height:72vh;background:#000;border-radius:16px;display:block;margin:0 auto;object-fit:contain}
+button{font:800 18px Inter,system-ui,sans-serif;min-height:56px;border:0;border-radius:14px;background:var(--gold);color:#2a1a10;cursor:pointer;width:100%}
+button:disabled{opacity:.6;cursor:progress}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#msg{min-height:1.5em;font-size:15px;color:var(--ink)}
+.meta{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Video Kopi Ratu untuk FB Ads</h1>
+  <p class="meta">MP4 · 1080×1920 (9:16) · 64 saat · 26 MB</p>
+  <video id="vid" src="KopiRatu_FBAds.mp4" controls playsinline preload="metadata"></video>
+  <button id="save" type="button" hidden>Simpan video ke peranti</button>
+  <p id="msg" role="status"></p>
+  <p class="meta">Di iPhone: selepas tekan butang, pilih <b>Save Video</b> dalam menu kongsi supaya video masuk ke galeri Photos.</p>
+</main>
+<script>
+{
+  const btn = document.getElementById('save');
+  const msg = document.getElementById('msg');
+  const say = t => { msg.textContent = t; };
+  let dl = null, blob = null;
+
+  say('Sedang sediakan butang simpan…');
+  window.claude?.use?.('downloads').then(ns => {
+    dl = ns;
+    if (dl) { btn.hidden = false; say(''); }
+    else say('Butang simpan tidak tersedia di sini. Buka halaman ini di claude.ai melalui pelayar (Chrome/Safari) atau komputer.');
+  }).catch(() => say('Butang simpan tidak tersedia di sini. Buka halaman ini di claude.ai melalui pelayar atau komputer.'));
+  if (!window.claude?.use) say('Buka halaman ini di claude.ai untuk simpan video.');
+
+  btn.addEventListener('click', async () => {
+    if (!dl) return;
+    btn.disabled = true;
+    try {
+      if (!blob) {
+        say('Memuat video… (26 MB)');
+        const r = await fetch('KopiRatu_FBAds.mp4');
+        if (!r.ok) throw { code: 'fetch' };
+        blob = await r.blob();
+      }
+      say('Sila sahkan simpanan…');
+      await dl.save({ filename: 'KopiRatu_FBAds_9x16.mp4', data: blob });
+      say('Siap! Video telah disimpan.');
+    } catch (e) {
+      const c = e?.code;
+      if (c === 'declined') say('Simpanan dibatalkan. Tekan butang sekali lagi bila sedia.');
+      else if (c === 'rate_limited') say('Tunggu sebentar, kemudian cuba lagi.');
+      else if (c === 'host_unavailable') say('Aplikasi ini tidak boleh simpan fail. Buka halaman ini dalam pelayar (Chrome/Safari) atau komputer.');
+      else if (c === 'fetch') say('Video gagal dimuat. Semak internet dan cuba lagi.');
+      else say('Tidak dapat simpan di sini. Buka halaman ini dalam pelayar atau komputer.');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
