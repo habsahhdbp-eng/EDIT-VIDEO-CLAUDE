@@ -22,11 +22,11 @@ li button:hover{background:#fde4e8}li button[aria-current=true]{background:var(-
 aside{background:var(--choc);color:var(--cream);border-radius:26px;padding:22px 26px;grid-column:1/-1}aside ul{margin:0;padding-left:20px;columns:2 320px;column-gap:40px}aside li{margin-bottom:8px;break-inside:avoid}
 @media(min-width:660px){main{grid-template-columns:minmax(0,9fr) minmax(0,11fr)}header{grid-column:1/-1}.st{position:sticky;top:16px;align-self:start}}
 </style></head><body><main>
-<header><h1>Rahsia di sebalik Charmello</h1><p>Preview flat vector 2 minit dengan suara ElevenLabs awak. Tekan main dan hidupkan bunyi. Ini belum video akhir.</p></header>
+<header><h1>Rahsia di sebalik Charmello</h1><p>Versi 1 minit dengan suara ElevenLabs awak. Tekan main dan hidupkan bunyi.</p></header>
 <section class="st"><div id="film"><canvas id="cv"></canvas><div id="msg"></div><button id="big" aria-label="Main preview"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></button></div>
 <div class="bar"><button id="play">Main</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Garis masa"><time id="clock">0:00</time></div></section>
 <section><h2>Babak dan skrip</h2><ol id="list"></ol></section>
-<aside><h2>Semak sebelum render</h2><ul><li>Suara ElevenLabs awak dikekalkan. Saya cuma ratakan kekuatan bunyi dan tambah muzik latar perlahan.</li><li>Pastikan pelan ElevenLabs awak membenarkan kegunaan komersial.</li><li>Pastikan Camu-Camu, acai, rhubarb dan manggis ada dalam senarai ramuan di belakang pek.</li><li>Pastikan dakwaan antioksidan, kalsium, protein, serat dan vitamin C disokong label produk.</li></ul></aside>
+<aside><h2>Semak sebelum disiarkan</h2><ul><li>Suara ElevenLabs awak dikekalkan. Saya cuma ratakan kekuatan bunyi dan tambah muzik latar perlahan.</li><li>Pastikan pelan ElevenLabs awak membenarkan kegunaan komersial.</li><li>Pastikan Camu-Camu, acai, rhubarb dan manggis ada dalam senarai ramuan di belakang pek.</li><li>Versi ini tidak menyebut antioksidan, kalsium, protein, serat atau vitamin C.</li></ul></aside>
 </main><audio id="au" src="audio.mp3" preload="auto"></audio>
 <script src="flat.js"></script>
 <script>{
