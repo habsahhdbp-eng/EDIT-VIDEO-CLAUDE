@@ -6,7 +6,7 @@ window.makeFilm = function (canvas, TL, packURL) {
   const pop = x => { x = clamp(x); return x === 0 ? 0 : 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); };
   const rnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
-  const R = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  const R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
   R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
   R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
   const S = new T.Scene(), cam = new T.PerspectiveCamera(34, 9 / 16, .1, 120);
@@ -195,7 +195,8 @@ window.makeFilm = function (canvas, TL, packURL) {
   const SN = 90, sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(new Float32Array(SN * 3), 3)); const spark = new T.Points(sg, new T.PointsMaterial({ map: sparkT, size: .14, transparent: true, depthWrite: false, blending: T.AdditiveBlending, color: '#ffe0a0' })); spark.frustumCulled = false; S.add(spark);
   const orbs = ORDER.map(n => { const g = G(S); const s = new T.Sprite(new T.SpriteMaterial({ map: sparkT, color: TINT[n], transparent: true, blending: T.AdditiveBlending, depthWrite: false })); s.scale.setScalar(.75); s.material.blending = T.NormalBlending; g.add(s); const k = new T.Mesh(SP, new T.MeshBasicMaterial({ color: TINT[n] })); k.scale.setScalar(.13); g.add(k); return g; });
   const drops = [...Array(34)].map((_, i) => ball(S, choc, 0, 0, 0, .07 + rnd(i) * .13));
-  const pack = G(S); { const tx = new T.TextureLoader().load(packURL, () => film.onready && film.onready()); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8; const g = new T.PlaneGeometry(3.3, 3.120); const m = add(pack, g, new T.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: .3, side: 2, toneMapped: false }), 0, 1.560, 0); m.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: tx, alphaTest: .5 }); }
+  const packMat = tx => { const m = new T.MeshBasicMaterial({ map: tx, alphaTest: .5, side: 2, toneMapped: false, blending: T.NoBlending }); m.onBeforeCompile = h => { h.fragmentShader = h.fragmentShader.replace('#include <dithering_fragment>', 'gl_FragColor = vec4(texture2D(map, vMapUv).rgb, .5); gl_FragColor.rgb = mix(pow(gl_FragColor.rgb, vec3(.41666)) * 1.055 - .055, gl_FragColor.rgb * 12.92, vec3(lessThanEqual(gl_FragColor.rgb, vec3(.0031308))));'); }; return m; };
+  const pack = G(S); { const tx = new T.TextureLoader().load(packURL, () => film.onready && film.onready()); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8; const g = new T.PlaneGeometry(3.3, 3.120); const m = add(pack, g, packMat(tx), 0, 1.560, 0); m.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: tx, alphaTest: .5 }); }
 
   // ---------- pergerakan ----------
   const P = { // sasaran tangan mengikut badan: k = -1 kiri, 1 kanan
@@ -217,7 +218,8 @@ window.makeFilm = function (canvas, TL, packURL) {
   const SKY = { koko: ['#ffc27d', '#ffe9cf'], kambing: ['#9fd4ee', '#fff3e4'], sakura: ['#ff9fbd', '#ffe6ea'], kurma: ['#f6b56a', '#ffe8c4'], camu: ['#6fc3e8', '#ffe3d6'], acai: ['#8a62d8', '#ffc4e0'], rhubarb: ['#a5d8b0', '#fff1cf'], manggis: ['#c878b8', '#ffe2c2'], gabung: ['#e58aa8', '#ffe4c4'] };
   let fade = 0;
 
-  function render(t) {
+  const rays = {}; function rayTex(a, b) { const k = a + b; return rays[k] || (rays[k] = tex(1024, 1024, c => { c.fillStyle = a; c.fillRect(0, 0, 1024, 1024); c.fillStyle = b; for (let i = 0; i < 22; i++) { const x = i / 22 * 6.2832; c.beginPath(); c.moveTo(512, 512); c.lineTo(512 + 900 * Math.cos(x), 512 + 900 * Math.sin(x)); c.lineTo(512 + 900 * Math.cos(x + .143), 512 + 900 * Math.sin(x + .143)); c.fill(); } })); }
+  function render(t, view = {}) {
     const DUR = TL.dur; t = clamp(t, 0, DUR - .01);
     let i = TL.scenes.findIndex(s => t < s.s + s.d); if (i < 0) i = TL.scenes.length - 1;
     const s = TL.scenes[i], q = t - s.s, id = s.id, e = +(TL.env[Math.floor(t * 20)] || 0) / 9, e2 = +(TL.env[Math.floor(t * 20) + 1] || 0) / 9, fr = t * 20 % 1, talk = e + (e2 - e) * fr;
@@ -243,7 +245,7 @@ window.makeFilm = function (canvas, TL, packURL) {
     if (id === 'rhubarb') { const la = q > 1.1 && q < Math.min(D, 3), h = Math.abs(Math.sin(q * 6)), amp = q < .8 ? .7 : la ? .2 : .06; c.position.set(q < .8 ? -1.6 * (1 - q / .8) : 0, h * amp, 0); const sour = q > .15 && q < 1.15, both = [[0, 'rest'], [.2, 'stop'], [1.15, 'hug'], [Math.min(D * .7, 2.9), 'wave']]; pose(c, t, sour ? 0 : talk, { q, shut: sour || la, tongue: sour, big: la ? 1 : 0, L: both.slice(0, 3).concat([[Math.min(D * .7, 2.9), 'hip']]), R: both, tilt: la ? .1 * Math.sin(t * 16) : sour ? .04 * Math.sin(t * 30) : 0 }); const sq = 1 - .14 * Math.pow(1 - h, 3); c.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq)); c.rotation.set(0, .16 * Math.sin(t * 2), 0); look(.4 - push, 1.9, 8.3 - push, 0, 1.85, 0); }
     if (id === 'manggis') { carpet.visible = true; const u = ease(q / 1.7); c.position.set(0, .06 + .04 * Math.abs(Math.sin(t * 9)) * (1 - u), -4.4 * (1 - u)); pose(c, t, talk, { q, walk: q < 1.6 ? 1 : 0, wink: at(.84, .97), brow: at(.5, 1) ? 1 : 0, L: 'hip', R: [[0, 'rest'], [1.3, 'crown'], [D * .55, 'open']] }); c.rotation.y = .1 * Math.sin(t * 2); look(.25, 1.9 - push * .3, 7.2 - push, 0, 1.55, 0); }
     if (id === 'gabung') {
-      podium.visible = true; const te = s.e - s.s, j = q - te + .15, m = ease((j - .25) / .75), pk = pop((j - 1.05) / .6); look(0, 3.3 - .7 * ease(j / 1.2), 13.4 - 3 * ease(j / 1.4), 0, 1.75 + .3 * ease(j), 0);
+      podium.visible = true; const te = (s.hit || s.e) - s.s, j = q - te + .15, m = ease((j - .25) / .75), pk = pop((j - 1.05) / .6); look(0, 3.3 - .7 * ease(j / 1.2), 13.4 - 3 * ease(j / 1.4), 0, 1.75 + .3 * ease(j), 0);
       ORDER.forEach((n, k) => { const a = C[n], back = k % 2, x = (k - 3.5) * .47, z = back ? -.9 : .75, hop = j > 0 ? Math.sin(clamp(j / .8) * PI / 2) * 2.1 : Math.abs(Math.sin(q * 4 + k * .5)) * .14; if (m < .55) { pose(a, t + k * .13, talk, { s: .58 * (1 - m * 1.6), big: 1, wide: 1, L: j > 0 ? 'high' : 'link', R: j > 0 ? 'high' : 'link' }); a.position.set(x, .3 + (back ? .75 : 0) + hop, z); a.rotation.set(0, -x * .1 + .25 * Math.sin(t * 3 + k), 0); }
         if (m > .15 && j < 1.35) { const w = ease((j - .45) / .8), an = Math.atan2(z, x) + w * 7, r = Math.hypot(x, z) * (1 - w) + .02; orbs[k].visible = true; orbs[k].position.set(Math.cos(an) * r, 2.9 + .6 * Math.sin(w * PI) - w * 1.5, Math.sin(an) * r); } });
       if (j > .1) { cup.visible = true; const cs = pop((j - .1) / .4); cup.scale.setScalar(Math.max(.01, cs)); cup.position.set(0, .3, 1.1 * ease((j - 1) / .5)); }
@@ -251,14 +253,37 @@ window.makeFilm = function (canvas, TL, packURL) {
       const fl = clamp(1 - Math.abs(j - 1.1) / .22); fade = -fl * .85; sc = [0, 2.5, 0]; }
     if (id === 'tutup') { const z1 = s.segs[1].v - s.s - .3, w = ease((q - z1) / .8), h = C.charm; pack.visible = true; pack.scale.setScalar(1); pack.position.set(0, 1.12 + .55 * (1 - w), -.5); pack.rotation.set(0, .05 * Math.sin(t * .8), 0);
       cup.visible = glass.visible = w > .02; cup.scale.setScalar(.5 * Math.max(.02, w)); cup.position.set(-1.25, 0, 1.2); cup.rotation.y = PI + .4; glass.position.set(1.38, 0, 1.2); glass.scale.setScalar(.58 * Math.max(.02, w)); if (w > .9) steamAt(-1.25, .75, 1.2);
-      const lean = ease((q - z1 + 2.3) / .8) * (1 - w), all = q > s.segs[1].v - s.s - .1; h.position.set(0, .02, 1.7 + lean * .9); pose(h, t, all || s.segs[0].e > t ? talk : 0, { q, s: 1 - .5 * w, wink: q > z1 - .75 && q < z1 + .1, brow: lean > .3 ? 1.3 : 0, big: w, L: [[0, 'open'], [z1 - 2.2, 'hip'], [z1, 'wave']], R: [[0, 'open'], [z1 - 2.2, 'me'], [z1, 'wave']] }); h.rotation.set(lean * .1, .1 * Math.sin(t * 1.4), 0);
+      const lean = ease((q - z1 + 2.3) / .8) * (1 - w), all = q > s.segs[1].v - s.s - .1; h.position.set(0, .02, 1.7 + lean * .9); pose(h, t, all || s.segs[0].e > t ? talk : 0, { q, s: 1 - .5 * w, wink: q > z1 - .75 && q < z1 + .1, brow: lean > .3 ? 1.3 : 0, big: w, L: [[0, 'open'], [z1 - 2.2, 'hip'], [z1, 'hip']], R: [[0, 'open'], [z1 - 2.2, 'me'], [z1, 'hip']] }); h.rotation.set(lean * .1, .1 * Math.sin(t * 1.4), 0);
       if (w > .02) [['koko', -.72, 1.5, .33], ['kambing', .74, 1.5, .35], ['sakura', -1.3, 2.75, .27], ['kurma', -.82, 2.9, .27], ['acai', -.32, 3, .25], ['manggis', .22, 3, .25], ['camu', .76, 2.9, .25], ['rhubarb', 1.28, 2.75, .27]].forEach(([n, x, z, k0], k) => { const a = C[n]; pose(a, t + k * .2, talk, { s: k0 * Math.max(.05, pop((q - z1 - k * .05) / .45)), R: 'wave', L: k % 2 ? 'wave' : 'hip', big: 1 }); a.position.set(x, .02 + .07 * Math.abs(Math.sin(t * 4 + k)), z); if (n === 'acai') a.position.y += .1; a.rotation.y = -x * .12; });
       look(.12 * Math.sin(q * .5), 2.2 + .8 * w, 9.2 - lean * 1.3 + 2.4 * w, 0, 1.95 - lean * .3 + .2 * w, 0); fade = q < .3 ? -(1 - ease(q / .3)) * .6 : ease((q - D + .35) / .35); }
 
     if (pc === 'fall') { petals.visible = true; const m = new T.Matrix4(), qn = new T.Quaternion(); for (let k = 0; k < 60; k++) { const u = (rnd(k) + t * (.09 + rnd(k + 5) * .07)) % 1; qn.setFromEuler(new T.Euler(t * 2 + k, t * 1.4 + k * 2, k)); m.compose(V((rnd(k + 9) - .5) * 7 + Math.sin(t + k) * .5, 6.5 - u * 7, (rnd(k + 17) - .7) * 6), qn, V(1, 1, 1)); petals.setMatrixAt(k, m); } petals.instanceMatrix.needsUpdate = true; }
     { const p = sg.attributes.position; for (let k = 0; k < SN; k++) p.setXYZ(k, (rnd(k) - .5) * 8 + Math.sin(t * .6 + k) * .3, sc[1] - 2 + ((rnd(k + 3) * 6 + t * .25) % 6), (rnd(k + 6) - .6) * 6); p.needsUpdate = true; spark.material.opacity = .55 + .3 * Math.sin(t * 3); }
-    R.render(S, cam); return { i, scene: s, fade, q };
+    spark.visible = false;
+    const vw = Math.round(view.w || W0), vh = Math.round(view.h || H0), who = C[view.who] || c || C.charm; let bg = null;
+    if (view.close) { S.updateMatrixWorld(true); const p = who.userData.face.getWorldPosition(V(0, 0, 0)), z = who.scale.x; cam.fov = 30; cam.position.set(p.x + (view.dx || .5) * z, p.y + .25 * z, p.z + (view.dist || 4.1) * z); cam.lookAt(p.x, p.y + (view.dy || 0) * z, p.z); }
+    if (view.rays) { garden.visible = kitchen.visible = false; S.fog = null; S.background = bg = rayTex(...view.rays); [slide, carpet, podium].forEach(o => o.visible = false); if (view.only) ORDER.forEach(n => C[n].visible = n === view.who); }
+    if (view.roll) cam.rotateZ(view.roll); cam.fov /= view.zoom || 1; cam.setViewOffset(vw, vh, 0, -(view.shift || 0) * vh, vw, vh); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    R.setViewport(0, 0, vw, vh); R.setScissor(0, 0, vw, vh); R.setScissorTest(true); R.render(S, cam);
+    pm.uniforms.ink.value = view.ink || 1; R.copyFramebufferToTexture(new T.Vector2(0, 0), fb); R.render(post, oc); cam.clearViewOffset();
+    const mp = V(0, -.4, .3); who.userData.face.localToWorld(mp).project(cam); cam.aspect = vw / vh;
+    return { i, scene: s, fade, q, w: vw, h: vh, mx: mp.x * .5 + .5, my: .5 - mp.y * .5 + (view.shift || 0) };
   }
-  const film = { render, tl(x) { TL = x; }, size(w, h, dpr) { R.setPixelRatio(dpr); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } };
+  let fb = null, W0 = 1, H0 = 1; const post = new T.Scene(), oc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), pm = new T.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { m: { value: null }, r: { value: new T.Vector2() }, k: { value: 1 }, ink: { value: 1 } }, vertexShader: 'void main(){gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `
+uniform sampler2D m;uniform vec2 r;uniform float k,ink;
+vec4 g(vec2 o){return texture2D(m,(gl_FragCoord.xy+o)/r);}
+float L(vec3 c){return dot(c,vec3(.3,.59,.11));}
+void main(){vec4 c0=g(vec2(0.));vec3 c=c0.rgb;float d=1.7*k*ink;
+ vec4 a=g(vec2(-d,-d)),b=g(vec2(d,-d)),e=g(vec2(-d,d)),f=g(vec2(d,d));vec3 e1=a.rgb-f.rgb,e2=b.rgb-e.rgb;
+ float ed=sqrt(dot(e1,e1)+dot(e2,e2)),pk=step(c0.a,.75),al=max(max(abs(a.a-f.a),abs(b.a-e.a)),0.);
+ float l=L(c);vec3 h=c/max(l,.02);float n=5.;float q=(floor(l*n)+smoothstep(.35,.65,fract(l*n)))/n;vec3 p=clamp(h*mix(l,q+.03,.75),0.,1.);
+ p=clamp(mix(vec3(L(p)),p,1.38)*1.05,0.,1.);
+ vec2 u=mat2(.7071,-.7071,.7071,.7071)*gl_FragCoord.xy/(9.*k);float dt=length(fract(u)-.5),rad=.62*sqrt(clamp(.86-l,0.,1.));
+ p=mix(p,p*vec3(.70,.60,.68),(1.-smoothstep(rad-.1,rad+.1,dt))*step(.12,l)*.85);
+ float hi=(1.-smoothstep(.1,.2,dt))*smoothstep(.8,.95,l)*.10;p-=hi;
+ p=mix(p,vec3(.075,.03,.05),smoothstep(.30+(1.-ink)*.5,.46+(1.-ink)*.5,ed));
+ vec3 o=mix(p,c,pk);o=mix(o,vec3(.075,.03,.05),smoothstep(.2,.4,al));gl_FragColor=vec4(o,1.);}` });
+  { const q = new T.Mesh(new T.PlaneGeometry(2, 2), pm); q.frustumCulled = false; post.add(q); }
+  const film = { render, tl(x) { TL = x; }, size(w, h) { W0 = w; H0 = h; R.setPixelRatio(1); R.setSize(w, h, false); if (fb) fb.dispose(); fb = new T.FramebufferTexture(w, h); fb.minFilter = fb.magFilter = T.LinearFilter; pm.uniforms.m.value = fb; pm.uniforms.r.value.set(w, h); pm.uniforms.k.value = w / 720; } };
   return film;
 };
