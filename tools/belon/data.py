@@ -4,7 +4,7 @@ from tl import T,TOT,M,A,B
 S="""^Sempena JRMT Customer Privilege Week 2026 | Kami bawakan | ^satu permainan khas | untuk korang | ^Mystery Gift Balloon |
 Dengan pembelian | RM350 ke atas | korang dah berpeluang | untuk main | Pertama | pilih satu belon | yang berkenan | di hati |
 Yang pink ni | macam ada rezeki | Tapi yang kuning ni | macam | memanggil-manggil | pula | Aduh | susahnya nak | buat keputusan |
-Lepas tu | korang kena | kecahkan belon ni | ^Bismillah | ^Satu | ^dua | ^tiga | ^PAP! | Ya Allah! | Kita yang pecahkan | kita pula | yang terkejut |
+Lepas tu | korang kena | pecahkan belon ni | ^Bismillah | ^Satu | ^dua | ^tiga | ^PAP! | Ya Allah! | Kita yang pecahkan | kita pula | yang terkejut |
 Dalam belon ni | ada satu | gulungan kertas | yang menentukan | hadiah misteri korang | Dan saya dapat… | ^Weh! | ^Seriuslah | ^dapat ni! |
 Kadang-kadang | bukan nilai hadiah | yang buat | kita bahagia | Tapi rasa dihargai tu | yang paling | bermakna |
 Ini tanda kecil | penghargaan kami | buat korang | yang sentiasa | menyokong kami | Jadi | dari 22 hingga 26 | Disember 2026 | jom datang ke |
