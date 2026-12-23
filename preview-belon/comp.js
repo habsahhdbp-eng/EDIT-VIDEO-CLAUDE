@@ -3,7 +3,7 @@
 const D=window.DATA,TOT=D.total;
 const T=s=>{for(const[a,b,o]of D.pts)if(s<=b)return o+Math.max(0,s-a)/D.k;return D.speechEnd};   // saat voice over asal -> saat video
 const $=s=>document.querySelector(s),stage=$('#stage');
-stage.innerHTML='<canvas id=cv class=lay width=720 height=1280></canvas><div id=back class=lay></div><div id=g class=lay></div><canvas id=conf class=lay width=720 height=1280></canvas><div id=sub><div></div></div><div id=wipe class=lay></div>';
+stage.innerHTML='<canvas id=cv class=lay width=1080 height=1920></canvas><div id=back class=lay></div><div id=g class=lay></div><canvas id=conf class=lay width=720 height=1280></canvas><div id=sub><div></div></div><div id=wipe class=lay></div>';
 const g=$('#g'),tl=gsap.timeline({paused:true});
 const el=(html,cls,css,par=g)=>{const e=document.createElement('div');e.className='x '+cls;e.style.cssText=css;e.innerHTML=html;par.append(e);return e};
 // masuk: kabur + naik, 6 frame. keluar: pudar + kabur, 4 frame
@@ -126,7 +126,7 @@ let src=null,SW=0,SH=0;
 const put=(k,x,y,w,h,z=1,ax=.5,ay=0)=>{const cw=SW/2,s=Math.max(w/cw,h/SH)*z,sw=w/s,sh=h/s,i=1;cv.drawImage(src,k*cw+i+(cw-sw)*ax,(SH-sh)*ay,Math.max(1,sw-2*i),sh,x,y,w,h)};
 const rr=(x,y,w,h,r)=>{cv.beginPath();cv.roundRect(x,y,w,h,r)};
 const SPL=[T(18.1),T(23.88)];
-function draw(t){cv.setTransform(1,0,0,1,0,0);cv.imageSmoothingQuality='high';
+function draw(t){cv.setTransform(1.5,0,0,1.5,0,0);cv.imageSmoothingQuality='high';
  // zoom kecil setiap potongan, gegar semasa belon pecah
  let c0=0;for(const c of D.cuts)if(c<=t+1e-3)c0=c;let z=1+.07*Math.exp(-(t-c0)*9);const f=t-P0;let dx=0,dy=0;if(f>=0&&f<.45){const a=20*(1-f/.45);dx=Math.sin(f*95)*a;dy=Math.cos(f*80)*a;z+=.05}
  if(t>=SPL[0]&&t<SPL[1]){const a=eo(cl((t-SPL[0])/.35)),b=ez(cl((t-T(20.75))/.4)),seam=360-110*a+(220)*b,op=eo(cl((t-SPL[0])/.3)); // pink dahulu, kemudian kuning
