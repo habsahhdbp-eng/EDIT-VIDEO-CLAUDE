@@ -144,5 +144,6 @@ window.COMP={T,total:TOT,end:E0,rects:{ulang:RP},
  seek(t){t=Math.max(0,Math.min(TOT-.001,t));tl.time(t,true);$('#rm').textContent='RM'+Math.round(cn.v);
   if(!QX)QX=qx();ring.style.left=QX[0]+(QX[1]-QX[0])*rs.v+'px';
   $('#ps').style.width=un.v+'px';$('#r1').style.left=278-un.v/2-20+'px';$('#r2').style.left=278+un.v/2-6+'px';
-  sub(t);confetti(t)}};
+  sub(t);confetti(t);
+  if(t>E0){cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='destination-out';const g=cx.createLinearGradient(0,730,0,792);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');cx.fillStyle=g;cx.fillRect(0,730,720,550);cx.restore()}}};   // penutup: confetti tidak menutup tarikh, lokasi dan telefon
 })();
