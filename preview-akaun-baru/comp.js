@@ -1,7 +1,8 @@
 // Komposisi: semua animasi ialah fungsi masa (seek), jadi preview = hasil render.
 (()=>{
 const D=window.DATA,{A,B,C,O,total:TOT}=D,BAN=4.75,$=s=>document.querySelector(s),stage=$('#stage');
-const cv=(id)=>`<canvas id=${id} class=lay width=720 height=1280></canvas>`;
+// render HD: window.HD=1.5 menjadikan kanvas kamera 1080x1920
+const K=window.HD||1,cv=(id)=>`<canvas id=${id} class=lay width=${id[0]=='c'?720*K:720} height=${id[0]=='c'?1280*K:1280}></canvas>`;
 stage.innerHTML=`<div id=cam>${cv('c0')}${cv('r0')}<div id=t3></div><div id=ob></div>${cv('c1')}</div>
 <div id=vig class=lay></div><div id=of class=lay></div>${cv('r1')}<div id=g class=lay></div><div id=sub><div></div></div><div id=wipe class=lay></div><div id=flash class=lay></div>`;
 const tl=gsap.timeline({paused:true}),g=$('#g'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),R=i=>{const x=Math.sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x)};
