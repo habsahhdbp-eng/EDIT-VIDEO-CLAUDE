@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Preview video Mystery Gift Balloon</title>
+<meta name="claude:search" content="Preview video pendek menegak untuk permainan Mystery Gift Balloon JRMT Customer Privilege Week 2026. Mainkan video dengan suara, subtitle dan kesan bunyi, lompat ke setiap babak, dan semak perkara untuk disahkan sebelum render akhir.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="comp.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1519);--ink:light-dark(#33202a,#f6ebf0);--top:light-dark(#8e1f52,#5a1335);--line:light-dark(#ecd9e1,#46323b);--pk:light-dark(#b02463,#ff9cc5);--now:light-dark(#fdeef5,#38242d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Pop,sans-serif;overflow-x:clip}
+header{background:var(--top);color:#fff;padding:22px 16px 34px}
+.in{max-width:1120px;margin:auto;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+h1{font:800 clamp(34px,6vw,52px)/1.05 Pop,sans-serif;margin:0 0 10px}h2{font:800 28px/1.1 Pop,sans-serif;margin:0 0 12px}
+header p{margin:0;max-width:52ch}
+#phone{position:relative;width:min(100%,400px,calc((100vh - 130px)*.5625));min-width:min(100%,270px);aspect-ratio:9/16;margin:auto;border-radius:20px;overflow:hidden;background:#2a2225;box-shadow:0 18px 50px #0006;cursor:pointer}
+#phone video{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
+#big{position:absolute;inset:0;border:0;background:#0003;color:#fff;font:800 20px Pop;display:grid;place-content:center;justify-items:center;gap:12px;cursor:pointer;width:100%;text-shadow:0 2px 10px #000a}
+#big i{width:92px;height:92px;border-radius:50%;background:#b02463;display:grid;place-items:center}
+#ctl{max-width:400px;margin:14px auto 0;display:flex;gap:10px;align-items:center}
+#ctl button{min-width:92px;height:44px;border:0;border-radius:99px;background:#ffd83d;color:#33202a;font:700 16px Pop;cursor:pointer}
+#ctl input{flex:1;min-width:0;height:44px;accent-color:#ffd83d}#tm{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+main{padding:34px 16px 50px}
+.sc{display:grid}.sc button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:58px minmax(0,1fr);gap:2px 12px;padding:12px 8px;border-top:1px solid var(--line)}
+.sc button.now{background:var(--now)}.sc button:focus-visible,#ctl :focus-visible{outline:3px solid #ff9cc5;outline-offset:2px}
+.sc time{color:var(--pk);font-weight:800;font-variant-numeric:tabular-nums}.sc b{font-weight:800}.sc span{grid-column:2;font-size:15px}
+li{margin-bottom:10px}ul{padding-left:20px;margin:0 0 32px}
+@media(min-width:860px){header .in{grid-template-columns:minmax(0,1fr) 400px;align-items:center}main .in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}}
+</style></head><body>
+<header><div class="in"><div><h1>Mystery Gift Balloon</h1><p>Preview sebelum render akhir. Tekan main dan hidupkan bunyi. Tekan mana-mana babak di bawah untuk terus ke situ, kemudian beritahu saya masa dan apa yang perlu diubah.</p></div>
+<div><div id="phone"><div id="stage"></div><video id="v" playsinline preload="auto"></video><button id="big"><i><svg width="40" height="40" viewBox="0 0 40 40"><path d="M12 6l22 14-22 14z" fill="#fff"/></svg></i><span id="st">Memuatkan…</span></button></div>
+<div id="ctl"><button id="pp">Main</button><input id="sk" type="range" min="0" max="59.8" step="0.01" value="0" aria-label="Masa video"><span id="tm">0:00 / 0:59</span></div></div></div></header>
+<main><div class="in"><section><h2>Babak dan effect</h2><div class="sc" id="sc"></div></section>
+<section><h2>Sila sahkan</h2><ul>
+<li><b>Satu ayat dibuang</b> supaya video bawah 1 minit: “Mana tahu, belon yang korang pilih tu ada kejutan yang paling korang suka.” Kalau mahu kekalkan, video jadi kira-kira 1 minit 3 saat.</li>
+<li><b>Voice over dilajukan 16%</b> dan jeda dipendekkan. Asalnya 77 saat.</li>
+<li><b>Hadiah tidak didedahkan.</b> Voice over tidak menyebut apa yang dimenangi, jadi grafik hanya tunjuk kotak hadiah. Beritahu saya jika mahu dedahkan.</li>
+<li><b>Telefon 013 – 922 1335</b> dan lokasi diambil dari video JRMT sebelum ini.</li></ul>
+<h2>Bunyi</h2><ul><li>Semua klip dibisukan. Hanya bunyi belon pecah yang asal dikekalkan.</li><li>Tiada muzik latar, hanya suara dan kesan bunyi.</li></ul></section></div></main>
+<script src="gsap.min.js"></script><script src="data.js"></script><script src="comp.js"></script>
+<script>{
+const $=s=>document.getElementById(s),v=$('v'),ph=$('phone'),C=window.COMP,T=C.T;
+const fit=()=>$('stage').style.transform=`scale(${ph.clientWidth/720})`;const ro=new ResizeObserver(fit);ro.observe(ph);fit();
+const f=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+const SC=[[0,'Teaser','Jarum hampir kena belon, terus potong sebelum pecah.'],
+[T(.56),'Pembukaan','Nama event naik satu perkataan demi satu ikut suara.'],
+[T(4.09),'Mystery Gift Balloon','Zoom ke kotak, belon terapung naik di tepi skrin.'],
+[T(8.96),'RM350 ke atas','Nombor mengira hingga RM350, kemudian kad bertukar jadi “Peluang main dibuka”.'],
+[T(14.3),'Langkah 1: Pilih','Belon pink menyapu skrin, warna belon bertukar-tukar.'],
+[T(18.1),'Split screen','Pink dan kuning sebelah-menyebelah. Panel yang disebut membesar, satu lagi malap.'],
+[T(23.88),'Pink atau kuning?','Bingkai berulang-alik, akhirnya pilih kuning.'],
+[T(27.1),'Langkah 2: Pecahkan','Bismillah, kemudian kiraan 1, 2, 3 dengan zoom.'],
+[T(34.84),'PAP!','Belon pecah tepat pada sebutan, dengan kilat, gegaran dan serpihan.'],
+[T(35.9),'Ulang tayang','Overlay gerak perlahan semasa dia terkejut.'],
+[T(39.26),'Langkah 3: Buka gulungan','Video mengecil jadi kad, gulungan kertas terbuka: “Hadiah misteri korang ? ? ?”.'],
+[T(44.09),'Dan saya dapat…','Mesin hadiah berputar, berhenti dengan confetti.'],
+[T(49.11),'Nilai hadiah atau rasa dihargai','“Nilai hadiah” dipotong garis, diganti “Rasa dihargai”.'],
+[T(55.72),'Penghargaan','Empat gambar mengembang seperti kipas.'],
+[T(60.33),'Tarikh dan lokasi','Tarikh 22 hingga 26 menyala satu demi satu, kemudian pin lokasi jatuh.'],
+[T(73.37),'Rumusan','Tiga potongan pantas dengan checklist.'],
+[C.end,'Penutup','Video jadi kad, dengan tarikh, lokasi dan telefon.']];
+$('sc').innerHTML=SC.map(([t,n,d],i)=>`<button data-i="${i}"><time>${f(t)}</time><b>${n}</b><span>${d}</span></button>`).join('');
+let last=-1;const draw=()=>{const t=v.currentTime;if(v.readyState>=2)C.frame(v,t);C.seek(t);$('sk').value=t;$('tm').textContent=f(t)+' / '+f(C.total);
+ let k=0;SC.forEach((s,i)=>{if(t>=s[0]-.02)k=i});if(k!==last){[...$('sc').children].forEach((b,i)=>b.classList.toggle('now',i===k));last=k}};
+const loop=()=>{if(!v.paused)draw();requestAnimationFrame(loop)};
+const ui=()=>{const p=v.paused;$('big').style.display=p?'':'none';$('pp').textContent=p?'Main':'Jeda'};
+const tog=()=>{if(v.paused){if(v.currentTime>C.total-.1)v.currentTime=0;v.play().catch(()=>{$('st').textContent='Tekan sekali lagi'})}else v.pause()};
+$('pp').onclick=tog;ph.onclick=tog;v.onplay=v.onpause=v.onended=ui;v.onseeked=v.onloadeddata=draw;
+$('sk').oninput=e=>{v.currentTime=+e.target.value};
+$('sc').onclick=e=>{const b=e.target.closest('button');if(b){v.currentTime=SC[b.dataset.i][0]+.02;v.play().catch(()=>{});ph.scrollIntoView({block:'center',behavior:'smooth'})}};
+C.seek(0);requestAnimationFrame(loop);
+(async()=>{try{const r=await fetch('cut.mp4'),rd=r.body.getReader(),q=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;q.push(value);n+=value.length;$('st').textContent=`Memuatkan ${(n/1e6).toFixed(1)} MB`}
+ v.src=URL.createObjectURL(new Blob(q,{type:'video/mp4'}));v.load();$('st').textContent='Main preview'}catch(e){v.src='cut.mp4';$('st').textContent='Main preview'}})();
+window.PV={v,draw};
+}</script></body></html>
