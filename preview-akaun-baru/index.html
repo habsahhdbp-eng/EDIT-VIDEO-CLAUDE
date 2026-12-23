@@ -33,7 +33,7 @@ li{margin-bottom:8px}ul{padding-left:20px;margin:0}
 <div id="ctl"><button id="pp">Main</button><input id="sk" type="range" min="0" max="14.4" step="0.01" value="0" aria-label="Masa video"><span id="tm">0:00 / 0:14</span></div></div></div></header>
 <main><div class="in"><section><h2>Babak dan effect</h2><div class="sc" id="sc"></div></section>
 <section><h2>Sila sahkan</h2><ul>
-<li><b>Nama akaun baru.</b> Beri @nama supaya saya letak pada kad penutup. Sekarang tertulis “Akaun baru kami”.</li>
+<li>Ejaan nama akaun pada kad penutup: <b>@jrmt.hdbp.terengganu</b>.</li>
 <li>Skrin telefon menunjukkan <b>“banned for violating our Community Guidelines”</b> dan boleh dibaca dalam babak zoom. Saya boleh kaburkan ayat kecil itu dan kekalkan perkataan Banned sahaja.</li>
 <li>Perkataan <b>“kami ni”</b> kurang jelas dalam rakaman. Betulkan jika salah dengar.</li>
 <li>Muzik dan kesan bunyi dibuat khas untuk video ini, bukan lagu berhak cipta.</li></ul>
@@ -51,7 +51,7 @@ const SC=[[0,'Tolong follow','Teks 3D “TOLONG FOLLOW” di belakang kepala pen
 [C.D.C,'Zoom telefon','Zoom tajam dari rakaman 4K, “Akaun lama kami HILANG”.'],
 [C.D.B,'Follow dulu','Warna dan muzik ceria kembali, teks 3D “FOLLOW DULU!”.'],
 [9.84,'Konten apa?','Teks 3D “KONTEN APA?” dengan ikon mengorbit.'],
-[C.D.O,'Penutup','Kad akaun baru, butang Follow ditekan jadi Following.']];
+[C.D.O,'Penutup','Kad @jrmt.hdbp.terengganu, butang Follow ditekan jadi Following.']];
 $('sc').innerHTML=SC.map(([t,n,d],i)=>`<button data-i="${i}"><time>${f(t)}</time><b>${n.replace('&','&amp;')}</b><span>${d}</span></button>`).join('');
 let last=-1;const draw=()=>{const t=v.currentTime;if(v.readyState>=2)C.frame(v,t);C.seek(t);$('sk').value=t;$('tm').textContent=f(t)+' / 0:14';
  let k=0;SC.forEach((s,i)=>{if(t>=s[0]-.02)k=i});if(k!==last){[...$('sc').children].forEach((b,i)=>b.classList.toggle('now',i===k));last=k}};

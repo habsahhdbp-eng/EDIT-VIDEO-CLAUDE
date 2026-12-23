@@ -66,7 +66,7 @@ const p1=el(`Akaun lama kami<br><span class=mark>HILANG</span> ${heart(52)}`,'bi
 tl.fromTo(p1,{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:'power3.out'},C+.12).fromTo(p1.querySelector('.mark'),{scale:0,transformOrigin:'0 50%'},{scale:1,duration:.35,ease:'back.out(2)'},C+.45).fromTo(p1.querySelector('svg'),{scale:0,transformOrigin:'50% 50%'},{scale:1,rotation:-10,duration:.5,ease:'back.out(3)'},C+.7).set(p1,{opacity:0},B);
 
 // ---------- penutup ----------
-const card=el(`<div class=av><svg width=50 height=50 viewBox="0 0 40 40"><circle cx=20 cy=14 r=8 fill="#33282c"/><path d="M4 38c0-20 32-20 32 0z" fill="#33282c"/></svg></div><b>Akaun baru kami</b><small>Mula semula dengan anda</small><div id=btn>+ Follow</div><div id=btn2>Following ✓</div>`,'','');card.id='card';
+const card=el(`<div class=av><svg width=50 height=50 viewBox="0 0 40 40"><circle cx=20 cy=14 r=8 fill="#33282c"/><path d="M4 38c0-20 32-20 32 0z" fill="#33282c"/></svg></div><small>Akaun baru kami</small><b>@jrmt.hdbp.terengganu</b><div id=btn>+ Follow</div><div id=btn2>Following ✓</div>`,'','');card.id='card';
 const TAP=O+1.35;
 tl.fromTo(card,{opacity:0,y:90},{opacity:1,y:0,duration:.5,ease:'back.out(1.3)'},O+.4).to('#btn',{scale:.93,duration:.1},TAP-.08).to('#btn2',{scale:.93,duration:.01},TAP-.08).set('#btn2',{opacity:1},TAP+.04).to(['#btn','#btn2'],{scale:1,duration:.4,ease:'back.out(3)'},TAP+.05);
 const hand=el('<svg width=92 height=92 viewBox="0 0 40 40"><path d="M15 34l-6-10c-2-3 2-5 4-3l3 3V9c0-4 5-4 5 0v9l9 2c3 1 3 3 3 5l-2 9z" fill="#fff" stroke="#33282c" stroke-width=1.6 stroke-linejoin=round /></svg>','','left:392px;top:872px');
