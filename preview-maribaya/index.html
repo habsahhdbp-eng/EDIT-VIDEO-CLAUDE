@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Preview TikTok basikal udara Maribaya</title>
+<meta name="claude:search" content="Preview video TikTok menegak yang kelakar tentang dua orang menaiki basikal udara di Maribaya Lodge, Bandung. Mainkan video dengan kapsyen dan kesan bunyi, lompat ke setiap babak, dan semak perkara untuk disahkan sebelum render akhir.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="comp.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191512);--ink:light-dark(#2b2320,#f5eeea);--line:light-dark(#e6dcd6,#45392f);--red:light-dark(#b01c34,#ff8d9b);--now:light-dark(#fff1c9,#3d3016)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Pop,sans-serif;overflow-x:clip}
+header{background:#f0b51c;color:#2b2010;padding:22px 16px 26px}
+.in{max-width:1080px;margin:auto;display:grid;gap:24px 48px;grid-template-columns:minmax(0,1fr)}
+h1{font:800 clamp(32px,6vw,50px)/1.05 Pop,sans-serif;margin:0 0 10px}h2{font:800 28px/1.1 Pop,sans-serif;margin:0 0 12px}header p{margin:0;max-width:46ch}
+#phone{position:relative;width:min(100%,400px,calc((100vh - 130px)*.5625));min-width:min(100%,270px);aspect-ratio:9/16;margin:auto;border-radius:20px;overflow:hidden;background:#2a2225;cursor:pointer}
+#phone video{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
+#big{position:absolute;inset:0;width:100%;border:0;background:#0003;color:#fff;font:800 20px Pop;display:grid;place-content:center;justify-items:center;gap:12px;cursor:pointer}
+#big i{width:92px;height:92px;border-radius:50%;background:#b01c34;border:3px solid #fff;display:grid;place-items:center}
+#ctl{max-width:400px;margin:14px auto 0;display:flex;gap:10px;align-items:center}
+#ctl button{min-width:92px;height:44px;border:0;border-radius:99px;background:#b01c34;color:#fff;font:700 16px Pop;cursor:pointer}
+#ctl input{flex:1;min-width:0;height:44px;accent-color:#b01c34}#tm{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+main{padding:34px 16px 50px}
+.sc button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;padding:12px 8px;border-top:1px solid var(--line)}
+.sc button.now{background:var(--now)}.sc button:focus-visible,#ctl :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sc time{color:var(--red);font-weight:800}.sc b{font-weight:800}.sc span{grid-column:2;font-size:15px}
+li{margin-bottom:8px}ul{padding-left:20px;margin:0}
+@media(min-width:860px){header .in{grid-template-columns:minmax(0,1fr) 400px;align-items:center}main .in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+</style></head><body>
+<header><div class="in"><div><h1>Lumba Basikal Udara</h1><p>Preview 42 saat sebelum render akhir. Tekan main dan hidupkan bunyi. Tekan mana-mana babak di bawah untuk terus ke situ.</p></div>
+<div><div id="phone"><div id="stage"></div><video id="v" playsinline preload="auto"></video><button id="big"><i><svg width="40" height="40" viewBox="0 0 40 40"><path d="M12 6l22 14-22 14z" fill="#fff"/></svg></i><span id="st">Memuatkan…</span></button></div>
+<div id="ctl"><button id="pp">Main</button><input id="sk" type="range" min="0" max="41.8" step="0.01" value="0" aria-label="Masa video"><span id="tm">0:00 / 0:42</span></div></div></div></header>
+<main><div class="in"><section><h2>Jalan cerita</h2><div class="sc" id="sc"></div></section>
+<section><h2>Sila sahkan</h2><ul>
+<li>Mereka berdua <b>setuju video ini disiarkan</b>? Jenaka hanya tentang keadaan dan basikal, bukan rupa sesiapa.</li>
+<li>Nama samaran <b>Merah</b> dan <b>Kuning</b> ikut warna basikal. Boleh ditukar kepada nama sebenar.</li>
+<li>Nama permainan: saya tulis <b>basikal udara</b>. Beri nama rasmi jika ada.</li>
+<li>Ejaan lokasi: saya ikut <b>Maribaya Lodge</b>. Pada basikal nampak seperti tertulis “Lodge Maribaya”.</li></ul>
+<h2 style="margin-top:32px">Bunyi</h2><p style="margin:0">Jeritan dan gelak ialah audio asal. Muzik ringkas dan kesan bunyi dicipta khas untuk video ini. Jika mahu guna lagu trending TikTok, saya boleh buang muziknya.</p></section></div></main>
+<script src="gsap.min.js"></script><script src="data.js"></script><script src="comp.js"></script>
+<script>{
+const $=s=>document.getElementById(s),v=$('v'),ph=$('phone'),C=window.COMP,A=C.at;
+const fit=()=>$('stage').style.transform=`scale(${ph.clientWidth/720})`;const ro=new ResizeObserver(fit);ro.observe(ph);fit();
+const f=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+const SC=[[A.open,'“Kata nak healing…”','Mula dengan muka paling lucu, kemudian gambar beku hitam putih.'],[A.prep,'Beberapa minit sebelumnya','Perkenalkan peserta Merah dan Kuning dengan misi masing-masing.'],[A.count,'3, 2, 1','Kiraan sebelum dilepaskan.'],[A.close,'Dalam hati','Zoom muka Merah, titisan peluh, “Boleh patah balik tak?”'],[A.launch,'Kayuhhhh!','Keluar dari pelantar. Dah tak boleh patah balik.'],[A.race,'Ulasan sukan','Kuning di depan, Merah kejar ikut tali.'],[A.where,'Eh, mana diaorang?','Pandangan jauh, bulatan menunjukkan di mana mereka.'],[A.arrive,'Dah sampai… keluar balik?!','Baru sorak, Kuning terkeluar semula dari pelantar.'],[A.buffer,'Sedang loading…','Kuning tergantung, bar tersekat di 99%.'],[A.land,'Alhamdulillah!','Mendarat, abang staf senyum sebab dah biasa.'],[A.report,'Laporan misi','Checklist: healing, jerit satu lembah, nak ulang? Esok fikir.'],[A.end,'Korang berani?','Ajakan tag geng dan lokasi.']];
+$('sc').innerHTML=SC.map(([t,n,d],i)=>`<button data-i="${i}"><time>${f(t)}</time><b>${n}</b><span>${d}</span></button>`).join('');
+let last=-1;const draw=()=>{const t=v.currentTime;if(v.readyState>=2)C.frame(v);C.seek(t);$('sk').value=t;$('tm').textContent=f(t)+' / 0:42';let k=0;SC.forEach((s,i)=>{if(t>=s[0]-.02)k=i});if(k!==last){[...$('sc').children].forEach((b,i)=>b.classList.toggle('now',i===k));last=k}};
+const loop=()=>{if(!v.paused)draw();requestAnimationFrame(loop)};
+const ui=()=>{const p=v.paused;$('big').style.display=p?'':'none';$('pp').textContent=p?'Main':'Jeda'};
+const tog=()=>{if(v.paused){if(v.currentTime>C.total-.1)v.currentTime=0;v.play().catch(()=>{$('st').textContent='Tekan sekali lagi'})}else v.pause()};
+$('pp').onclick=tog;ph.onclick=tog;v.onplay=v.onpause=v.onended=ui;v.onseeked=v.onloadeddata=draw;
+$('sk').oninput=e=>{v.currentTime=+e.target.value};
+$('sc').onclick=e=>{const b=e.target.closest('button');if(b){v.currentTime=SC[b.dataset.i][0]+.02;v.play().catch(()=>{});ph.scrollIntoView({block:'center',behavior:'smooth'})}};
+C.seek(.6);requestAnimationFrame(loop);
+(async()=>{try{const r=await fetch('cut.mp4');if(!r.ok)throw 0;const rd=r.body.getReader(),q=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;q.push(value);n+=value.length;$('st').textContent=`Memuatkan ${(n/1e6).toFixed(1)} MB`}
+ v.src=URL.createObjectURL(new Blob(q,{type:'video/mp4'}));v.load()}catch(e){v.src='cut.mp4'}$('st').textContent='Main preview'})();
+}</script></body></html>
