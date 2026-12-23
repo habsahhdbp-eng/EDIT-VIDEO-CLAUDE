@@ -27,16 +27,16 @@ def makeup(z,p,fw,m,fs,pw):
     if lip.sum()>4 and sk.sum()>50:
         ref=np.array([np.median(lab[...,j][sk]) for j in(0,1,2)])
         lip=lip*sm(-1.5,2.5,lab[...,1]-ref[1])*sm(14,26,lab[...,0])          # jari di depan mulut dan gigi tidak kena gincu
-        k=.42*lip*pw
+        k=.33*lip*pw
         lab[...,1]+=k*(np.maximum(lab[...,1],ref[1]+20)-lab[...,1]);lab[...,2]+=k*(ref[2]*.85-lab[...,2])
         lab[...,0]*=1-.04*lip*pw
         hi=np.clip(lab[...,0]-cv2.GaussianBlur(lab[...,0],(0,0),fw*.03),0,9);lab[...,0]+=hi*.35*lip*pw
     def spot(I,r):
         c=p[I].mean(0) if isinstance(I,list) else p[I];Y,X=np.mgrid[0:h,0:w].astype(np.float32);return np.exp(-((X-c[0])**2+(Y-c[1])**2)/(2*(fw*r)**2))
     M=m[...,0]*sm(.2,.55,fs)*pw
-    bl=np.clip(spot(50,.085)+spot(280,.085),0,1)*M;lab[...,1]+=6.5*bl;lab[...,2]-=1.*bl
+    bl=np.clip(spot(50,.085)+spot(280,.085),0,1)*M;lab[...,1]+=3.5*bl;lab[...,2]-=1.*bl
     gl=np.clip(spot(151,.15)*.8+spot([116,123],.075)+spot([345,352],.075)+spot(195,.045)*.7+spot(119,.06)*.8+spot(348,.06)*.8+spot(199,.05)*.5,0,1)*M
-    lab[...,0]+=5.6*gl+3.*M;lab[...,2]+=3.*M;lab[...,1]+=1.2*M
+    lab[...,0]+=3.2*gl+2.*M;lab[...,2]+=2.*M;lab[...,1]+=.8*M
     return cv2.cvtColor(np.clip(lab,[0,-127,-127],[100,127,127]).astype(np.float32),cv2.COLOR_Lab2BGR)
 class Look:
     def __init__(s):
@@ -83,7 +83,7 @@ class Look:
     def __call__(s,f,clip):
         h,w=f.shape[:2];pm,lm=s.masks(f);S=w/1080
         person=cv2.resize(cv2.GaussianBlur(pm[...,0],(0,0),3),(w,h))[...,None];skin=cv2.resize(pm[...,1],(w,h))
-        if clip in(9431,9434): f=cv2.bilateralFilter(f,5,9,3)      # klip 720p: bersihkan bintik mampatan
+        if clip in(9431,9434): a=np.clip(skin,0,1)[...,None];f=(cv2.bilateralFilter(f,5,9,3)*(1-a)+f*a+.5).astype(np.uint8)      # selain kulit; klip 720p: bersihkan bintik mampatan
         x=f.astype(np.float32)/255
         face=None
         if lm is not None:
@@ -96,19 +96,7 @@ class Look:
                 m=cv2.GaussianBlur(m,(0,0),fw*.03).astype(np.float32)/255;k=cv2.GaussianBlur(k,(0,0),fw*.015).astype(np.float32)/255
                 sk=cv2.GaussianBlur(skin[y0:y1,x0:x1],(0,0),fw*.02)
                 m=np.clip(m*(1-k)*sm(.25,.6,sk),0,1)[...,None]
-                c=x[y0:y1,x0:x1];g=cv2.cvtColor(c,cv2.COLOR_BGR2GRAY)
-                # pemisahan frekuensi: buang noda sederhana, kekalkan tepi (cermin mata) dan liang halus
-                md=cv2.medianBlur((np.clip(c,0,1)*255).astype(np.uint8),max(3,int(fw*.055))|1).astype(np.float32)/255
-                df=np.abs(c-md).max(2,keepdims=True);b0=md+(c-md)*sm(.07,.12,df)      # bintik lembut hilang, tahi lalat kekal
-                base=cv2.bilateralFilter(b0,0,.075,fw*.035);base=cv2.bilateralFilter(base,0,.06,fw*.03);fine=c-cv2.GaussianBlur(c,(0,0),max(.6,fw*.0035))
-                e=np.abs(g-cv2.GaussianBlur(g,(0,0),fw*.03))[...,None];keep=sm(.10,.2,e)
-                y=base+fine*.55
-                lab=cv2.cvtColor(np.clip(y,0,1),cv2.COLOR_BGR2Lab);W=m[...,0]*(1-keep[...,0])+1e-4
-                n=cv2.GaussianBlur(W,(0,0),fw*.11)
-                for j,a in((0,.22),(1,.5),(2,.5)):                 # ratakan tona tanpa menukar warna kulit
-                    av=cv2.GaussianBlur(lab[...,j]*W,(0,0),fw*.11)/n;lab[...,j]+=a*(av-lab[...,j])
-                y=cv2.cvtColor(lab,cv2.COLOR_Lab2BGR)
-                a=m*(1-keep)*.9*s.pw;z=c*(1-a)+y*a
+                z=x[y0:y1,x0:x1]          # tiada pelicinan kulit: tekstur asal kekal, solekan nipis sahaja
                 x[y0:y1,x0:x1]=makeup(z,s.raw-o,fw,m,cv2.resize(s.fsk,(w,h))[y0:y1,x0:x1],s.pw)
                 
         g=float(s.fc is not None);s.ks=g if s.ks is None else s.ks+np.clip(g-s.ks,-.06,.06)   # cahaya masuk beransur jika muka baru kelihatan
@@ -124,7 +112,7 @@ class Look:
         # ---- kontras setempat + ketajaman ----
         L=x@np.float32([.114,.587,.299]);big=fblur(L,38*S);sml=cv2.GaussianBlur(L,(0,0),1.5*S)
         ns=1-.85*np.clip(cv2.GaussianBlur(skin,(0,0),4*S),0,1)
-        dt=(L-big)*.16*(.4+.6*ns)+np.clip(L-sml,-.09,.09)*(.95*ns+.12)
+        dt=(L-big)*.16*(.4+.6*ns)+np.clip(L-sml,-.09,.09)*(.8*ns+.3)
         x=x+dt[...,None]
         # ---- lengkung filem dan warna ----
         x=np.where(x>.8,.8+.2*(1-np.exp(-np.maximum(x-.8,0)/.2)),x);x=np.clip(x,0,1)
