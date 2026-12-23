@@ -42,5 +42,5 @@ if __name__=="__main__":
     with Pool(4) as p:
         for _ in p.imap_unordered(job,sorted(J,key=lambda j:j[1]-j[2]),1): print("siap",_,flush=True)
     open("l.txt","w").write("".join(f"file p{n}.mp4\n" for n in range(len(J0))))
-    subprocess.run(f"ffmpeg -v error -y -f concat -i l.txt -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -movflags +faststart {sys.argv[3]}".split(),check=True)
+    subprocess.run(f"ffmpeg -v error -y -f concat -i l.txt -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart {sys.argv[3]}".split(),check=True)
     print(N,"frame",N/30,flush=True);os._exit(0)
